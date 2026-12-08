@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <radialGradient id="rubyNose" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff6b7a"/>
+      <stop offset="45%" stop-color="#d11129"/>
+      <stop offset="100%" stop-color="#6b0512"/>
+    </radialGradient>
+  </defs>
+  <circle cx="90" cy="90" r="64" fill="#d11129" opacity="0.22"/>
+  <circle cx="90" cy="90" r="46" fill="url(#rubyNose)" stroke="#f5d77f" stroke-width="3"/>
+  <ellipse cx="74" cy="72" rx="14" ry="9" transform="rotate(-25 74 72)" fill="#ffffff" opacity="0.65"/>
+  <circle cx="84" cy="68" r="4" fill="#ffffff" opacity="0.9"/>
+</svg>

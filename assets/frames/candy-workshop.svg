@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="caneStripe" width="28" height="28" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#faf4e8"/>
+      <rect width="14" height="28" fill="#c41e3a"/>
+    </pattern>
+  </defs>
+  <rect x="12" y="12" width="776" height="576" rx="18" fill="none" stroke="url(#caneStripe)" stroke-width="18"/>
+  <rect x="24" y="24" width="752" height="552" rx="10" fill="none" stroke="#d4af37" stroke-width="3"/>
+</svg>

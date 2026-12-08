@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Magic – Digital Photo Booth</title>
+  <meta name="description" content="Capture your magical Christmas moments with festive frames, stickers, filters, templates, and photo strips." />
+  <link rel="icon" type="image/svg+xml" href="assets/stickers/snowflake-gold.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Christmas Loading Overlay -->
+  <div id="loading-screen" class="loading-screen" aria-live="polite">
+    <div class="loading-ornament">
+      <div class="ornament-cap"></div>
+      <div class="ornament-ring"></div>
+      <div class="ornament-ball">
+        <span class="ornament-snowflake" aria-hidden="true">❄</span>
+      </div>
+    </div>
+    <p class="loading-title">Christmas Magic</p>
+    <p class="loading-subtitle">Warming up the holiday studio…</p>
+  </div>
+
+  <!-- Live Snowfall Background -->
+  <canvas id="snowfall-canvas" class="snowfall-canvas" aria-hidden="true"></canvas>
+
+  <!-- Glowing Christmas String Lights -->
+  <header class="top-chrome">
+    <div id="christmas-lights" class="christmas-lights" aria-hidden="true"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar glass-panel" aria-label="Primary navigation">
+      <button type="button" class="brand" data-nav="home" aria-label="Go to Home">
+        <span class="brand-emblem" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <span class="brand-name">Christmas Magic</span>
+          <span class="brand-tag">Digital Photo Booth</span>
+        </span>
+      </button>
+
+      <div class="nav-links" role="tablist">
+        <button type="button" class="nav-pill active" data-nav="home">Home</button>
+        <button type="button" class="nav-pill" data-nav="studio">Studio</button>
+        <button type="button" class="nav-pill" data-nav="editor" id="nav-editor-btn" disabled title="Capture or upload a photo first">Editor</button>
+        <button type="button" class="nav-pill" data-nav="gallery">
+          Gallery <span id="gallery-badge" class="badge-count">0</span>
+        </button>
+      </div>
+
+      <div class="nav-controls">
+        <button type="button" id="btn-toggle-snow" class="icon-btn active" title="Toggle Snowfall" aria-label="Toggle Snowfall" aria-pressed="true">
+          <span aria-hidden="true">❄</span>
+          <span class="btn-label-sm">Snow</span>
+        </button>
+        <button type="button" id="btn-toggle-music" class="icon-btn" title="Play Holiday Music" aria-label="Toggle Background Music" aria-pressed="false">
+          <span id="music-icon" aria-hidden="true">🔇</span>
+          <span id="music-label" class="btn-label-sm">Music Off</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <audio id="bg-music" loop preload="auto" src="assets/music/christmas-magic.wav"></audio>
+
+  <main class="app-main">
+    <!-- ==================== A. WELCOME / HOME VIEW ==================== -->
+    <section id="view-home" class="view active" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div class="hero-copy glass-card">
+          <div class="festive-kicker">
+            <span class="kicker-dot"></span>
+            <span>Holiday Edition · 2026 Studio</span>
+          </div>
+          <h1 id="hero-heading" class="hero-title">Christmas Magic Photo Booth</h1>
+          <p class="hero-subtitle">Capture your magical Christmas moments!</p>
+          <p class="hero-description">
+            Step inside our velvet winter studio. Snap crisp portraits or classic 3 &amp; 4-shot photo strips,
+            adorn them with designer frames, festive stickers, and glowing holiday filters, and save your keepsakes in seconds.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" id="btn-start-booth" class="btn btn-gold btn-lg">
+              <span aria-hidden="true">📸</span> Start Photo Booth
+            </button>
+            <button type="button" id="btn-view-gallery" class="btn btn-emerald btn-lg">
+              <span aria-hidden="true">🖼</span> View My Gallery
+            </button>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">✨</span>
+              <div>
+                <strong>6 Festive Filters</strong>
+                <span>Warm, Vintage, Snow &amp; Glow</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">🎞</span>
+              <div>
+                <strong>Photo Strip Maker</strong>
+                <span>3 or 4 vertical frames</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">🎀</span>
+              <div>
+                <strong>Interactive Props</strong>
+                <span>Drag, resize &amp; rotate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Hero Showcase -->
+        <div class="hero-showcase">
+          <div class="showcase-card glass-card">
+            <div class="showcase-ribbon">Studio Preview</div>
+            <div class="showcase-frame">
+              <img src="assets/backgrounds/festive-bokeh.svg" alt="" class="showcase-bg" />
+              <div class="showcase-collage">
+                <div class="collage-card collage-main">
+                  <img src="assets/stickers/christmas-tree.svg" alt="Decorated Christmas tree sticker" class="collage-art-tree" />
+                  <img src="assets/stickers/santa-hat.svg" alt="Santa hat sticker" class="collage-art-hat" />
+                  <img src="assets/stickers/merry-christmas.svg" alt="Merry Christmas banner" class="collage-art-banner" />
+                </div>
+                <div class="collage-strip glass-panel">
+                  <div class="mini-slot"><img src="assets/stickers/jingle-bells.svg" alt="" /></div>
+                  <div class="mini-slot"><img src="assets/stickers/reindeer-antlers.svg" alt="" /></div>
+                  <div class="mini-slot"><img src="assets/stickers/gift-box.svg" alt="" /></div>
+                  <span class="mini-strip-caption">Merry Christmas 2026</span>
+                </div>
+              </div>
+            </div>
+            <div class="showcase-modes">
+              <button type="button" class="mode-chip" id="quick-single-mode">
+                <span>📷 Single Portrait</span>
+              </button>
+              <button type="button" class="mode-chip" id="quick-strip-mode">
+                <span>🎞 3 or 4-Shot Strip</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Designer Templates Preview Strip -->
+      <section class="templates-showcase glass-card" aria-label="Christmas Photo Booth Templates">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Curated Designs</span>
+            <h2>Signature Christmas Templates</h2>
+          </div>
+          <p class="section-note">Click any template to launch the booth with that theme pre-selected.</p>
+        </div>
+        <div id="home-templates-grid" class="home-templates-grid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== B. CAMERA STUDIO VIEW ==================== -->
+    <section id="view-studio" class="view" aria-labelledby="studio-heading">
+      <div class="studio-header">
+        <div>
+          <span class="section-eyebrow">Live Camera Studio</span>
+          <h2 id="studio-heading">Strike Your Festive Pose</h2>
+        </div>
+
+        <div class="studio-mode-bar glass-panel">
+          <div class="segmented" role="group" aria-label="Capture mode">
+            <button type="button" class="seg-btn active" data-capture-mode="single">Single Photo</button>
+            <button type="button" class="seg-btn" data-capture-mode="strip">Photo Strip</button>
+          </div>
+          <div id="strip-count-group" class="segmented hidden" role="group" aria-label="Strip photo count">
+            <button type="button" class="seg-btn active" data-strip-count="3">3 Photos</button>
+            <button type="button" class="seg-btn" data-strip-count="4">4 Photos</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <!-- Main Camera Stage -->
+        <div class="camera-stage glass-card">
+          <div class="camera-toolbar">
+            <div class="toolbar-left">
+              <label for="camera-select" class="sr-only">Select Camera</label>
+              <select id="camera-select" class="studio-select" aria-label="Select Camera">
+                <option value="">Default Camera</option>
+              </select>
+              <button type="button" id="btn-switch-camera" class="btn btn-outline btn-sm" title="Switch to next camera">
+                🔄 Switch Camera
+              </button>
+              <button type="button" id="btn-toggle-mirror" class="btn btn-outline btn-sm active" aria-pressed="true" title="Mirror selfie preview">
+                🪞 Mirror: On
+              </button>
+            </div>
+            <div class="toolbar-right">
+              <label for="studio-template-select" class="toolbar-label">Template:</label>
+              <select id="studio-template-select" class="studio-select">
+                <option value="classic-red">Classic Christmas Red</option>
+                <option value="winter-wonderland">Winter Wonderland</option>
+                <option value="santas-workshop">Santa's Workshop</option>
+                <option value="golden-christmas">Golden Christmas</option>
+                <option value="minimal-snowfall">Minimal Snowfall</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="viewport-wrapper" id="camera-viewport">
+            <video id="webcam-video" autoplay playsinline muted></video>
+            <img id="captured-preview-img" class="captured-preview hidden" alt="Captured photo preview" />
+            <div id="studio-template-overlay" class="studio-template-overlay"></div>
+
+            <!-- Countdown Overlay -->
+            <div id="countdown-overlay" class="countdown-overlay hidden" aria-live="assertive">
+              <div class="countdown-ring">
+                <span id="countdown-number">3</span>
+              </div>
+              <p id="countdown-caption" class="countdown-caption">Get Ready!</p>
+            </div>
+
+            <!-- Flash Overlay -->
+            <div id="flash-overlay" class="flash-overlay"></div>
+
+            <!-- Camera Permission / Error State -->
+            <div id="camera-state-panel" class="camera-state-panel">
+              <div class="permission-card glass-panel">
+                <div class="perm-icon" aria-hidden="true">📷</div>
+                <h3 id="camera-state-title">Camera Access Needed</h3>
+                <p id="camera-state-message">
+                  To capture your Christmas photos, click <strong>Enable Camera</strong> and choose <strong>Allow</strong> when your browser prompts you.
+                </p>
+                <ul class="perm-steps">
+                  <li>Check the camera icon in your browser's address bar if blocked.</li>
+                  <li>Ensure no other video app is locking your webcam.</li>
+                  <li>Or upload a photo from your device to test the studio anytime.</li>
+                </ul>
+                <div class="perm-actions">
+                  <button type="button" id="btn-enable-camera" class="btn btn-gold">
+                    🎥 Enable Camera
+                  </button>
+                  <label class="btn btn-outline upload-label">
+                    📁 Upload Photo
+                    <input type="file" id="upload-photo-input" accept="image/*" hidden />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Capture Action Controls -->
+          <div class="capture-controls">
+            <div id="single-controls" class="control-row">
+              <button type="button" id="btn-capture" class="btn btn-ruby btn-lg" disabled>
+                <span class="shutter-dot" aria-hidden="true"></span>
+                <span id="btn-capture-text">Capture Photo (3s)</span>
+              </button>
+              <button type="button" id="btn-retake" class="btn btn-outline btn-lg hidden">
+                ↺ Retake
+              </button>
+              <button type="button" id="btn-continue-editor" class="btn btn-gold btn-lg hidden">
+                ✨ Continue to Editor
+              </button>
+              <label class="btn btn-ghost btn-sm upload-label" title="Upload an image instead of webcam">
+                📁 Use Image File
+                <input type="file" id="upload-photo-input-secondary" accept="image/*" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Studio Panel (Strip Slots + Quick Instructions) -->
+        <aside class="studio-sidebar glass-card">
+          <div id="strip-progress-panel" class="strip-panel hidden">
+            <div class="strip-panel-head">
+              <h3>Photo Strip Slots</h3>
+              <span id="strip-progress-badge" class="pill-gold">0 / 3</span>
+            </div>
+            <p class="strip-panel-hint">Capture your sequence automatically with a 3-second countdown per shot, or retake any slot.</p>
+            <div id="strip-slots-list" class="strip-slots-list"></div>
+            <div class="strip-panel-actions">
+              <button type="button" id="btn-start-strip-sequence" class="btn btn-ruby btn-block" disabled>
+                🎞 Start Strip Countdown
+              </button>
+              <button type="button" id="btn-clear-strip" class="btn btn-outline btn-sm btn-block hidden">
+                ↺ Reset Strip Shots
+              </button>
+              <button type="button" id="btn-build-strip" class="btn btn-gold btn-block hidden">
+                ✨ Customize Photo Strip
+              </button>
+            </div>
+          </div>
+
+          <div id="single-tips-panel" class="tips-panel">
+            <h3>Studio Tips</h3>
+            <ul class="tips-list">
+              <li><span>💡</span> Face a warm light source for rich festive skin tones.</li>
+              <li><span>⏱</span> Each capture gives you a 3-second countdown to strike a pose.</li>
+              <li><span>🎞</span> Switch to <strong>Photo Strip</strong> above for 3 or 4 vertical booth shots.</li>
+              <li><span>🎨</span> You can add Santa hats, antlers, filters, and frames in the next step.</li>
+            </ul>
+            <div class="quick-template-preview">
+              <span class="mini-label">Active Template</span>
+              <strong id="studio-active-template-name">Classic Christmas Red</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== C & D & E. PHOTO EDITOR VIEW ==================== -->
+    <section id="view-editor" class="view" aria-labelledby="editor-heading">
+      <div class="editor-topbar">
+        <div class="editor-title-group">
+          <span class="section-eyebrow" id="editor-mode-badge">Single Photo Editor</span>
+          <h2 id="editor-heading">Customize Your Creation</h2>
+        </div>
+
+        <div class="editor-top-actions">
+          <button type="button" id="btn-undo" class="btn btn-outline btn-sm" disabled>
+            ↶ Undo
+          </button>
+          <button type="button" id="btn-reset-edits" class="btn btn-outline btn-sm">
+            ↺ Reset Edits
+          </button>
+          <button type="button" id="btn-editor-retake" class="btn btn-outline btn-sm">
+            📷 Retake
+          </button>
+          <button type="button" id="btn-finish-photo" class="btn btn-gold">
+            ✓ Finish &amp; Export
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-workspace">
+        <!-- Left/Center Interactive Canvas Stage -->
+        <div class="canvas-stage glass-card">
+          <div class="canvas-stage-inner">
+            <canvas id="editor-canvas" aria-label="Interactive Christmas photo editor canvas"></canvas>
+          </div>
+          <p class="canvas-hint">
+            Tip: Click any sticker or text on the canvas to drag, resize (corner handle), or rotate (top handle).
+          </p>
+
+          <!-- Selected Sticker / Text Inspector -->
+          <div id="sticker-inspector" class="sticker-inspector glass-panel hidden">
+            <div class="inspector-title">
+              <span>Selected Prop</span>
+              <strong id="inspector-item-name">Santa Hat</strong>
+            </div>
+            <div class="inspector-controls">
+              <label class="range-control">
+                <span>Size</span>
+                <input type="range" id="prop-scale" min="0.25" max="2.5" step="0.02" value="1" />
+              </label>
+              <label class="range-control">
+                <span>Rotate</span>
+                <input type="range" id="prop-rotation" min="-180" max="180" step="1" value="0" />
+              </label>
+              <div class="inspector-btns">
+                <button type="button" id="btn-prop-front" class="btn btn-outline btn-xs" title="Bring to front">⬆ Front</button>
+                <button type="button" id="btn-prop-duplicate" class="btn btn-outline btn-xs" title="Duplicate prop">⧉ Copy</button>
+                <button type="button" id="btn-prop-delete" class="btn btn-ruby btn-xs" title="Delete prop">🗑 Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Editing Controls Deck -->
+        <aside class="editor-controls glass-card">
+          <div class="editor-tabs" role="tablist">
+            <button type="button" class="editor-tab active" data-editor-tab="templates">Templates</button>
+            <button type="button" class="editor-tab" data-editor-tab="frames">Frames</button>
+            <button type="button" class="editor-tab" data-editor-tab="stickers">Stickers</button>
+            <button type="button" class="editor-tab" data-editor-tab="filters">Filters</button>
+          </div>
+
+          <!-- Tab: Templates -->
+          <div class="editor-tab-panel active" id="tab-templates">
+            <div class="panel-block">
+              <label for="template-caption-input" class="field-label">Template Greeting Text</label>
+              <input type="text" id="template-caption-input" class="festive-input" maxlength="40" value="Merry Christmas 2026" placeholder="Merry Christmas 2026" />
+            </div>
+            <div class="panel-block">
+              <span class="field-label">Choose a Christmas Template</span>
+              <div id="editor-templates-list" class="templates-grid"></div>
+            </div>
+          </div>
+
+          <!-- Tab: Frames -->
+          <div class="editor-tab-panel" id="tab-frames">
+            <span class="field-label">Decorative Overlay Frames</span>
+            <div id="editor-frames-list" class="frames-grid"></div>
+          </div>
+
+          <!-- Tab: Stickers & Text -->
+          <div class="editor-tab-panel" id="tab-stickers">
+            <div class="panel-block">
+              <span class="field-label">Christmas Props &amp; Stickers</span>
+              <div id="stickers-palette" class="stickers-grid"></div>
+            </div>
+            <div class="panel-block custom-text-box">
+              <span class="field-label">Add Custom Greeting Text</span>
+              <div class="text-adder-row">
+                <input type="text" id="custom-text-input" class="festive-input" maxlength="36" placeholder="e.g. Joy to the World!" value="Merry Christmas!" />
+                <select id="custom-text-color" class="studio-select" aria-label="Text color">
+                  <option value="#f5d77f">Gold</option>
+                  <option value="#faf4e8">Cream White</option>
+                  <option value="#c41e3a">Ruby Red</option>
+                  <option value="#194d3b">Pine Green</option>
+                </select>
+              </div>
+              <button type="button" id="btn-add-custom-text" class="btn btn-emerald btn-sm btn-block">
+                + Add Text Sticker
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab: Filters -->
+          <div class="editor-tab-panel" id="tab-filters">
+            <span class="field-label">Festive Photo Filters</span>
+            <div id="filters-list" class="filters-grid"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== F. FINAL PHOTO VIEW ==================== -->
+    <section id="view-final" class="view" aria-labelledby="final-heading">
+      <div class="final-card glass-card">
+        <div class="final-header">
+          <span class="section-eyebrow">Keepsake Ready</span>
+          <h2 id="final-heading">Your Christmas Masterpiece</h2>
+          <p>Download in crisp PNG resolution, save to your local gallery, or share the holiday cheer.</p>
+        </div>
+
+        <div class="final-body">
+          <div class="final-preview-frame">
+            <img id="final-preview-img" alt="Final customized Christmas photo" />
+          </div>
+
+          <div class="final-actions-panel">
+            <button type="button" id="btn-download-png" class="btn btn-gold btn-lg btn-block">
+              ⬇ Download PNG
+            </button>
+            <button type="button" id="btn-save-gallery" class="btn btn-emerald btn-lg btn-block">
+              💾 Save to My Gallery
+            </button>
+            <button type="button" id="btn-share-photo" class="btn btn-ruby btn-lg btn-block">
+              🎁 Share Creation
+            </button>
+
+            <div class="final-divider"></div>
+
+            <div class="final-secondary-row">
+              <button type="button" id="btn-edit-again" class="btn btn-outline">
+                ✏ Edit Again
+              </button>
+              <button type="button" id="btn-retake-final" class="btn btn-outline">
+                📷 Retake Photo
+              </button>
+            </div>
+            <button type="button" id="btn-goto-gallery-final" class="btn btn-ghost btn-block">
+              🖼 Open My Gallery →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== G. MY GALLERY VIEW ==================== -->
+    <section id="view-gallery" class="view" aria-labelledby="gallery-heading">
+      <div class="gallery-header glass-card">
+        <div>
+          <span class="section-eyebrow">Saved Keepsakes</span>
+          <h2 id="gallery-heading">My Christmas Gallery</h2>
+          <p id="gallery-subtitle">Your creations are stored safely in this browser.</p>
+        </div>
+        <div class="gallery-header-actions">
+          <button type="button" id="btn-gallery-new" class="btn btn-gold">
+            📸 New Photo
+          </button>
+          <button type="button" id="btn-gallery-clear" class="btn btn-outline hidden">
+            🗑 Clear All
+          </button>
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid"></div>
+
+      <div id="gallery-empty" class="gallery-empty glass-card hidden">
+        <div class="empty-ornament" aria-hidden="true">🎄</div>
+        <h3>Your Holiday Gallery is Empty</h3>
+        <p>Capture a festive portrait or photo strip and save it here to build your Christmas collection.</p>
+        <button type="button" id="btn-empty-start" class="btn btn-gold btn-lg">
+          📸 Start Photo Booth
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Gallery Preview Lightbox Modal -->
+  <div id="gallery-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-photo-title">
+    <div class="modal-backdrop" data-close-modal="gallery-modal"></div>
+    <div class="modal-dialog glass-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-photo-title">Christmas Keepsake</h3>
+          <span id="modal-photo-meta" class="modal-meta"></span>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="gallery-modal" aria-label="Close preview">✕</button>
+      </div>
+      <div class="modal-image-wrap">
+        <img id="modal-preview-img" alt="Saved Christmas creation preview" />
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="modal-btn-download" class="btn btn-gold">⬇ Download PNG</button>
+        <button type="button" id="modal-btn-share" class="btn btn-emerald">🎁 Share</button>
+        <button type="button" id="modal-btn-delete" class="btn btn-ruby">🗑 Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-backdrop" data-close-modal="confirm-modal"></div>
+    <div class="modal-dialog modal-sm glass-card">
+      <h3 id="confirm-title">Confirm Action</h3>
+      <p id="confirm-message"></p>
+      <div class="modal-foot">
+        <button type="button" id="confirm-cancel" class="btn btn-outline">Cancel</button>
+        <button type="button" id="confirm-ok" class="btn btn-ruby">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <footer class="app-footer">
+    <span>✦ Christmas Magic Digital Photo Booth · Crafted with Holiday Cheer ✦</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

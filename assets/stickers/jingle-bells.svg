@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+  <defs>
+    <linearGradient id="bellGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0b3"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#8b6508"/>
+    </linearGradient>
+  </defs>
+  <!-- Left Bell -->
+  <g transform="rotate(-18 85 110)">
+    <path d="M60 72 C60 54, 110 54, 110 72 L124 134 C128 144, 42 144, 46 134 Z" fill="url(#bellGold)" stroke="#6e4e04" stroke-width="2.5"/>
+    <circle cx="85" cy="142" r="10" fill="#8b6508"/>
+  </g>
+  <!-- Right Bell -->
+  <g transform="rotate(18 135 110)">
+    <path d="M110 72 C110 54, 160 54, 160 72 L174 134 C178 144, 92 144, 96 134 Z" fill="url(#bellGold)" stroke="#6e4e04" stroke-width="2.5"/>
+    <circle cx="135" cy="142" r="10" fill="#8b6508"/>
+  </g>
+  <!-- Holly & Bow -->
+  <path d="M110 58 C82 32, 54 46, 68 68 C82 72, 96 64, 110 58 Z" fill="#194d3b" stroke="#d4af37" stroke-width="1.5"/>
+  <path d="M110 58 C138 32, 166 46, 152 68 C138 72, 124 64, 110 58 Z" fill="#194d3b" stroke="#d4af37" stroke-width="1.5"/>
+  <path d="M110 56 C86 24, 58 34, 70 58 C84 62, 98 58, 110 56 Z" fill="#c41e3a" stroke="#f5d77f" stroke-width="1.5"/>
+  <path d="M110 56 C134 24, 162 34, 150 58 C136 62, 122 58, 110 56 Z" fill="#c41e3a" stroke="#f5d77f" stroke-width="1.5"/>
+  <circle cx="110" cy="56" r="10" fill="#a31c30" stroke="#f5d77f" stroke-width="2"/>
+</svg>

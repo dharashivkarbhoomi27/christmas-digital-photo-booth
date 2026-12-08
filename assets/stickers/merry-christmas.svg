@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 130">
+  <defs>
+    <linearGradient id="bannerRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5c0b16"/>
+      <stop offset="50%" stop-color="#8b1526"/>
+      <stop offset="100%" stop-color="#5c0b16"/>
+    </linearGradient>
+    <linearGradient id="goldText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4c4"/>
+      <stop offset="55%" stop-color="#f5d77f"/>
+      <stop offset="100%" stop-color="#c4941d"/>
+    </linearGradient>
+  </defs>
+  <path d="M22 36 Q180 14 338 36 L326 98 Q180 78 34 98 Z" fill="url(#bannerRed)" stroke="#d4af37" stroke-width="3"/>
+  <path d="M32 42 Q180 22 328 42" fill="none" stroke="#f5d77f" stroke-width="1.2" opacity="0.7"/>
+  <path d="M40 90 Q180 72 320 90" fill="none" stroke="#f5d77f" stroke-width="1.2" opacity="0.7"/>
+  <text x="180" y="69" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" font-size="31" fill="url(#goldText)">Merry Christmas</text>
+  <polygon points="180,10 183,18 192,18 185,23 187,31 180,26 173,31 175,23 168,18 177,18" fill="#f5d77f"/>
+</svg>

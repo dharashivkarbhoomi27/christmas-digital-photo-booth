@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180">
+  <defs>
+    <linearGradient id="antlerGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b5a2b"/>
+      <stop offset="100%" stop-color="#4e2f12"/>
+    </linearGradient>
+  </defs>
+  <!-- Left Antler -->
+  <path d="M105 155 C96 125, 72 112, 42 82 C26 66, 20 42, 26 24 C32 42, 42 54, 56 64 C52 46, 54 30, 62 18 C64 38, 66 56, 78 74 C82 58, 90 42, 98 30 C96 52, 92 74, 98 92 C106 112, 114 130, 118 155 Z" fill="url(#antlerGrad)" stroke="#d4af37" stroke-width="2"/>
+  <!-- Right Antler -->
+  <path d="M175 155 C184 125, 208 112, 238 82 C254 66, 260 42, 254 24 C248 42, 238 54, 224 64 C228 46, 226 30, 218 18 C216 38, 214 56, 202 74 C198 58, 190 42, 182 30 C184 52, 188 74, 182 92 C174 112, 166 130, 162 155 Z" fill="url(#antlerGrad)" stroke="#d4af37" stroke-width="2"/>
+  <!-- Festive Ribbon & Bells -->
+  <path d="M104 148 Q140 164 176 148" fill="none" stroke="#a31c30" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="122" cy="158" r="9" fill="#f5d77f" stroke="#8a6508" stroke-width="1.5"/>
+  <circle cx="158" cy="158" r="9" fill="#f5d77f" stroke="#8a6508" stroke-width="1.5"/>
+  <circle cx="140" cy="156" r="6" fill="#c41e3a"/>
+</svg>
